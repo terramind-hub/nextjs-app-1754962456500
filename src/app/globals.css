@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  
+  /* Neobrutalism Color Palette */
+  --neon-green: #00ff41;
+  --electric-blue: #0080ff;
+  --hot-pink: #ff0080;
+  --brutal-yellow: #ffff00;
+  --brutal-orange: #ff8000;
+  --brutal-purple: #8000ff;
+  --brutal-red: #ff0040;
+  
+  /* Brutalist Shadows */
+  --shadow-brutal: 8px 8px 0px #000000;
+  --shadow-brutal-lg: 12px 12px 0px #000000;
+  --shadow-brutal-xl: 16px 16px 0px #000000;
+  --shadow-brutal-inset: inset 4px 4px 0px #000000;
+  
+  /* Borders */
+  --border-brutal: 4px solid #000000;
+  --border-brutal-thick: 6px solid #000000;
+  
+  /* Typography */
+  --font-brutal: 'Arial Black', 'Helvetica Bold', sans-serif;
+  --font-mono-brutal: 'Courier New', monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-neon-green: var(--neon-green);
+  --color-electric-blue: var(--electric-blue);
+  --color-hot-pink: var(--hot-pink);
+  --color-brutal-yellow: var(--brutal-yellow);
+  --color-brutal-orange: var(--brutal-orange);
+  --color-brutal-purple: var(--brutal-purple);
+  --color-brutal-red: var(--brutal-red);
+  --font-sans: var(--font-brutal);
+  --font-mono: var(--font-mono-brutal);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000;
+    --foreground: #ffffff;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-brutal);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+/* Brutalist Utility Classes */
+.shadow-brutal {
+  box-shadow: var(--shadow-brutal);
+}
+
+.shadow-brutal-lg {
+  box-shadow: var(--shadow-brutal-lg);
+}
+
+.shadow-brutal-xl {
+  box-shadow: var(--shadow-brutal-xl);
+}
+
+.shadow-brutal-inset {
+  box-shadow: var(--shadow-brutal-inset);
+}
+
+.border-brutal {
+  border: var(--border-brutal);
+}
+
+.border-brutal-thick {
+  border: var(--border-brutal-thick);
+}
+
+/* Brutalist Button Styles */
+.btn-brutal {
+  border: var(--border-brutal);
+  box-shadow: var(--shadow-brutal);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.1s ease;
+  cursor: pointer;
+}
+
+.btn-brutal:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.btn-brutal:active {
+  transform: translate(4px, 4px);
+  box-shadow: 4px 4px 0px #000000;
+}
+
+/* Brutalist Card Styles */
+.card-brutal {
+  border: var(--border-brutal);
+  box-shadow: var(--shadow-brutal);
+  background: var(--background);
+}
+
+/* Brutalist Input Styles */
+.input-brutal {
+  border: var(--border-brutal);
+  box-shadow: var(--shadow-brutal-inset);
+  background: var(--background);
+  font-weight: 700;
+  padding: 12px 16px;
+}
+
+.input-brutal:focus {
+  outline: none;
+  box-shadow: var(--shadow-brutal-inset), 0 0 0 4px var(--neon-green);
+}
+
+/* Brutalist Typography */
+.text-brutal {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+}
+
+.text-brutal-xl {
+  font-size: 2.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 0.9;
+}
+
+/* Brutalist Grid */
+.grid-brutal {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* Color Variants */
+.bg-neon-green {
+  background-color: var(--neon-green);
+  color: #000000;
+}
+
+.bg-electric-blue {
+  background-color: var(--electric-blue);
+  color: #ffffff;
+}
+
+.bg-hot-pink {
+  background-color: var(--hot-pink);
+  color: #ffffff;
+}
+
+.bg-brutal-yellow {
+  background-color: var(--brutal-yellow);
+  color: #000000;
+}
+
+.bg-brutal-orange {
+  background-color: var(--brutal-orange);
+  color: #000000;
+}
+
+.bg-brutal-purple {
+  background-color: var(--brutal-purple);
+  color: #ffffff;
+}
+
+.bg-brutal-red {
+  background-color: var(--brutal-red);
+  color: #ffffff;
+}
+
+/* Text Color Variants */
+.text-neon-green {
+  color: var(--neon-green);
+}
+
+.text-electric-blue {
+  color: var(--electric-blue);
+}
+
+.text-hot-pink {
+  color: var(--hot-pink);
+}
+
+.text-brutal-yellow {
+  color: var(--brutal-yellow);
+}
+
+.text-brutal-orange {
+  color: var(--brutal-orange);
+}
+
+.text-brutal-purple {
+  color: var(--brutal-purple);
+}
+
+.text-brutal-red {
+  color: var(--brutal-red);
+}
+
+/* Brutalist Animations */
+@keyframes brutal-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: var(--shadow-brutal);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-brutal-lg);
+  }
+}
+
+.animate-brutal-pulse {
+  animation: brutal-pulse 2s infinite;
+}
+
+@keyframes brutal-bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -8px, 0);
+  }
+  70% {
+    transform: translate3d(0, -4px, 0);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.animate-brutal-bounce {
+  animation: brutal-bounce 1s infinite;
+}
+
+/* Responsive Brutalism */
+@media (max-width: 768px) {
+  .grid-brutal {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .shadow-brutal {
+    box-shadow: 4px 4px 0px #000000;
+  }
+  
+  .shadow-brutal-lg {
+    box-shadow: 6px 6px 0px #000000;
+  }
+  
+  .shadow-brutal-xl {
+    box-shadow: 8px 8px 0px #000000;
+  }
+  
+  .text-brutal-xl {
+    font-size: 2rem;
+  }
+}
+
+/* Dark Mode Overrides */
+.dark {
+  --shadow-brutal: 8px 8px 0px #ffffff;
+  --shadow-brutal-lg: 12px 12px 0px #ffffff;
+  --shadow-brutal-xl: 16px 16px 0px #ffffff;
+  --shadow-brutal-inset: inset 4px 4px 0px #ffffff;
+  --border-brutal: 4px solid #ffffff;
+  --border-brutal-thick: 6px solid #ffffff;
+}
+
+.dark .btn-brutal:hover {
+  box-shadow: 6px 6px 0px #ffffff;
+}
+
+.dark .btn-brutal:active {
+  box-shadow: 4px 4px 0px #ffffff;
+}
+
+.dark .input-brutal:focus {
+  box-shadow: var(--shadow-brutal-inset), 0 0 0 4px var(--neon-green);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+  border: 2px solid #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neon-green);
+  border: 2px solid #000000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--electric-blue);
+}
+
+.dark ::-webkit-scrollbar-track {
+  border: 2px solid #ffffff;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  border: 2px solid #ffffff;
+}
