@@ -43,7 +43,10 @@ export default function BudgetTracker() {
       
       <div className="space-y-6">
         {budgets.map((budget) => {
-          const percentage = calculatePercentage(budget.spent, budget.amount);
+          // Add null checks for budget properties
+          const spent = budget.spent || 0;
+          const amount = budget.allocated || budget.amount || 0;
+          const percentage = calculatePercentage(spent, amount);
           const isOverBudget = percentage >= 100;
           
           return (
@@ -54,7 +57,7 @@ export default function BudgetTracker() {
                     {budget.category}
                   </h4>
                   <p className="text-sm font-bold text-gray-600">
-                    ${budget.spent.toFixed(2)} / ${budget.amount.toFixed(2)}
+                    ${spent.toFixed(2)} / ${amount.toFixed(2)}
                   </p>
                 </div>
                 <div className="text-right">
@@ -89,7 +92,7 @@ export default function BudgetTracker() {
               </div>
               
               <div className="flex justify-between text-xs font-bold text-gray-500 uppercase">
-                <span>Remaining: ${Math.max(0, budget.amount - budget.spent).toFixed(2)}</span>
+                <span>Remaining: ${Math.max(0, amount - spent).toFixed(2)}</span>
                 <span>{budget.period}</span>
               </div>
             </div>
@@ -103,7 +106,7 @@ export default function BudgetTracker() {
             Total Budget
           </span>
           <span className="text-xl font-black text-black">
-            ${budgets.reduce((sum, budget) => sum + budget.amount, 0).toFixed(2)}
+            ${budgets.reduce((sum, budget) => sum + (budget.allocated || budget.amount || 0), 0).toFixed(2)}
           </span>
         </div>
         <div className="flex justify-between items-center mt-1">
@@ -111,7 +114,7 @@ export default function BudgetTracker() {
             Total Spent
           </span>
           <span className="text-lg font-bold text-gray-600">
-            ${budgets.reduce((sum, budget) => sum + budget.spent, 0).toFixed(2)}
+            ${budgets.reduce((sum, budget) => sum + (budget.spent || 0), 0).toFixed(2)}
           </span>
         </div>
       </div>
